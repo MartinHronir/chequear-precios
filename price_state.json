@@ -293,9 +293,13 @@
       {
         "date": "2026-12-03",
         "price": 84000.0
+      },
+      {
+        "date": "2026-12-04",
+        "price": 84000.0
       }
     ],
-    "last_checked": "2026-12-03T15:00:14+00:00"
+    "last_checked": "2026-12-04T08:55:23+00:00"
   },
   "https://tiendadelinternas.ar/productos/wuben-e7/": {
     "name": "Wuben E7",
@@ -591,9 +595,13 @@
       {
         "date": "2026-12-03",
         "price": 69000.0
+      },
+      {
+        "date": "2026-12-04",
+        "price": 69000.0
       }
     ],
-    "last_checked": "2026-12-03T15:00:17+00:00"
+    "last_checked": "2026-12-04T08:55:26+00:00"
   },
   "https://tiendadelinternas.ar/productos/wuben-g5/": {
     "name": "Wuben G5",
@@ -889,9 +897,13 @@
       {
         "date": "2026-12-03",
         "price": 69000.0
+      },
+      {
+        "date": "2026-12-04",
+        "price": 69000.0
       }
     ],
-    "last_checked": "2026-12-03T15:00:20+00:00"
+    "last_checked": "2026-12-04T08:55:31+00:00"
   },
   "https://tiendadelinternas.ar/productos/rocktol-gen-r-lite/": {
     "name": "Rocktol GEN R Lite",
@@ -959,8 +971,12 @@
       {
         "date": "2026-12-03",
         "price": 88000.0
+      },
+      {
+        "date": "2026-12-04",
+        "price": 88000.0
       }
     ],
-    "last_checked": "2026-12-03T15:00:25+00:00"
+    "last_checked": "2026-12-04T08:55:35+00:00"
   }
 }
