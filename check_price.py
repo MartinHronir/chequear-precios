@@ -2,6 +2,9 @@
 Chequea el precio de varios productos en tiendadelinternas.ar (Tiendanube)
 y avisa por ntfy.io si alguno bajó respecto del último precio registrado.
 
+También guarda en "compare_at_price" el precio tachado de la tienda
+cuando el producto está en promoción (null si no lo está).
+
 Además del precio actual, guarda un historial con fecha por producto en
 price_state.json (para poder calcular variaciones y alimentar el
 dashboard más adelante). Si encuentra el formato anterior del archivo
@@ -86,6 +89,33 @@ def get_price_and_name(html: str, url: str):
     return price, name
 
 
+def get_compare_at_price(html: str, price: float):
+    """
+    Devuelve el precio tachado que muestra la tienda si el producto está en
+    promoción, o None si no lo está.
+
+    Sale de "data-variants" del producto principal (no de los relacionados).
+    Cada color puede tener un precio distinto, así que se usa la variante
+    que coincide con el precio que se está siguiendo, priorizando las que
+    tienen stock.
+    """
+    soup = BeautifulSoup(html, "html.parser")
+    container = soup.find(id="single-product")
+    try:
+        variants = json.loads(container["data-variants"])
+        matching = [v for v in variants if v.get("price_number") == price]
+        if not matching:
+            raise ValueError("ninguna variante coincide con el precio")
+        matching.sort(key=lambda v: not v.get("available"))
+        compare_at = matching[0].get("compare_at_price_number")
+    except (TypeError, KeyError, ValueError) as exc:
+        # No se corta el chequeo: el precio se registra igual.
+        print(f"No se pudo leer el precio tachado: {exc}", file=sys.stderr)
+        return None
+
+    return float(compare_at) if compare_at and compare_at > price else None
+
+
 def format_ars(amount: float) -> str:
     return f"${amount:,.2f}".translate(str.maketrans(",.", ".,"))
 
@@ -131,6 +161,9 @@ def record_price(state: dict, url: str, name: str, price: float, today: date = N
 
     product["name"] = name  # por si cambió el nombre en la tienda
     history = product["history"]
+    # Fecha en que se empezó a seguir el producto. Se guarda aparte porque
+    # el historial se recorta y con el tiempo esa fecha se perdería.
+    product.setdefault("added", history[0]["date"] if history else today_str)
 
     previous_price = history[-1]["price"] if history else None
 
@@ -145,6 +178,35 @@ def record_price(state: dict, url: str, name: str, price: float, today: date = N
     product["last_checked"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     return previous_price
+
+
+def sort_state(state: dict) -> dict:
+    """
+    Ordena los productos como se tienen que ver en el dashboard:
+    1. Los que están en promoción (la tienda muestra un precio tachado).
+    2. Los que bajaron de precio: el actual es menor que el más viejo
+       guardado en el historial.
+    3. El resto, del agregado más recientemente al más antiguo.
+
+    Los dos primeros grupos van del descuento más grande al más chico.
+    """
+
+    def sort_key(item):
+        product = item[1]
+        history = product["history"]
+        current = history[-1]["price"]
+        compare_at = product.get("compare_at_price")
+
+        if compare_at and compare_at > current:
+            group, base = 2, compare_at
+        elif current < history[0]["price"]:
+            group, base = 1, history[0]["price"]
+        else:
+            group, base = 0, current
+
+        return group, (base - current) / base if group else 0, product["added"]
+
+    return dict(sorted(state.items(), key=sort_key, reverse=True))
 
 
 def notify_ntfy(message: str) -> None:
@@ -188,12 +250,15 @@ def main() -> None:
         try:
             html = fetch_page(session, url)
             current_price, name = get_price_and_name(html, url)
+            compare_at_price = get_compare_at_price(html, current_price)
         except (requests.RequestException, ValueError) as exc:
             print(f"Error al chequear {url}: {exc}", file=sys.stderr)
             continue
 
         any_success = True
         previous_price = record_price(state, url, name, current_price)
+        # Se pisa en cada corrida: si la tienda quita la promo, queda en null.
+        state[url]["compare_at_price"] = compare_at_price
 
         if previous_price is None:
             print(f"Primera corrida de '{name}': referencia {format_ars(current_price)}")
@@ -215,7 +280,7 @@ def main() -> None:
         else:
             print(f"Sin baja en '{name}'. Precio actual: {format_ars(current_price)}")
 
-    save_state(state)
+    save_state(sort_state(state))
 
     if not any_success:
         sys.exit(1)
