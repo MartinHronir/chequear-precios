@@ -2,6 +2,9 @@
 Chequea el precio de varios productos en tiendadelinternas.ar (Tiendanube)
 y avisa por ntfy.io si alguno bajó respecto del último precio registrado.
 
+Los productos que pasás a COMPRADOS dejan de chequearse y quedan marcados
+en el JSON con "purchased" (fecha y precio pagado).
+
 También guarda en "compare_at_price" el precio tachado de la tienda
 cuando el producto está en promoción (null si no lo está).
 
@@ -36,6 +39,15 @@ PRODUCT_URLS = [
     "https://tiendadelinternas.ar/productos/rocktol-gen-r-lite/",
     "https://tiendadelinternas.ar/productos/acebeam-uc3a/"
 ]
+
+# Productos que ya compraste. Dejan de chequearse, pero se quedan en el
+# dashboard, en la sección "Comprados". Para marcar uno, pasá su link de
+# PRODUCT_URLS a acá (el producto tiene que haberse chequeado al menos una
+# vez). El valor es el precio que pagaste, o None para usar el último
+# precio registrado. Para volver a seguirlo, devolvé el link a PRODUCT_URLS.
+COMPRADOS = {
+    # "https://tiendadelinternas.ar/productos/wuben-e7/": 69000,
+}
 
 PRICE_META_PROPERTY = "tiendanube:price"
 NAME_META_PROPERTY = "og:title"
@@ -180,6 +192,32 @@ def record_price(state: dict, url: str, name: str, price: float, today: date = N
     return previous_price
 
 
+def mark_purchased(state: dict, today: date = None) -> None:
+    """
+    Marca en el estado los productos de COMPRADOS: guarda la fecha de compra
+    (la primera vez que se marcan) y el precio pagado. Congela su historial
+    y les saca la promo, para que no sigan figurando como oferta.
+    """
+    today_str = (today or date.today()).isoformat()
+    for url, paid in COMPRADOS.items():
+        product = state.get(url)
+        if not product or not product.get("history"):
+            print(
+                f"No se pudo marcar como comprado {url}: nunca se chequeó.",
+                file=sys.stderr,
+            )
+            continue
+        purchased = product.get("purchased") or {}
+        purchased.setdefault("date", today_str)
+        if paid is not None:
+            purchased["price"] = paid
+        else:
+            purchased.setdefault("price", product["history"][-1]["price"])
+        product["purchased"] = purchased
+        product["compare_at_price"] = None
+        print(f"'{product['name']}' marcado como comprado a {format_ars(purchased['price'])}.")
+
+
 def sort_state(state: dict) -> dict:
     """
     Ordena los productos como se tienen que ver en el dashboard:
@@ -187,12 +225,15 @@ def sort_state(state: dict) -> dict:
     2. Los que bajaron de precio: el actual es menor que el más viejo
        guardado en el historial.
     3. El resto, del agregado más recientemente al más antiguo.
+    4. Los comprados, al final, del más reciente al más antiguo.
 
     Los dos primeros grupos van del descuento más grande al más chico.
     """
 
     def sort_key(item):
         product = item[1]
+        if product.get("purchased"):
+            return -1, 0, product["purchased"]["date"]
         history = product["history"]
         current = history[-1]["price"]
         compare_at = product.get("compare_at_price")
@@ -241,7 +282,10 @@ def main() -> None:
     session = requests.Session()
     session.headers.update(HEADERS)
 
-    for i, url in enumerate(PRODUCT_URLS):
+    # Los comprados ya no se chequean.
+    to_check = [url for url in PRODUCT_URLS if url not in COMPRADOS]
+
+    for i, url in enumerate(to_check):
         if i > 0:
             # Pausa entre pedido y pedido: nunca se descargan todos a la
             # vez, uno por uno con este espacio variable en el medio.
@@ -259,6 +303,9 @@ def main() -> None:
         previous_price = record_price(state, url, name, current_price)
         # Se pisa en cada corrida: si la tienda quita la promo, queda en null.
         state[url]["compare_at_price"] = compare_at_price
+        # Si estaba marcado como comprado y se lo devolvió a PRODUCT_URLS,
+        # vuelve a ser un seguimiento normal.
+        state[url].pop("purchased", None)
 
         if previous_price is None:
             print(f"Primera corrida de '{name}': referencia {format_ars(current_price)}")
@@ -280,9 +327,10 @@ def main() -> None:
         else:
             print(f"Sin baja en '{name}'. Precio actual: {format_ars(current_price)}")
 
+    mark_purchased(state)
     save_state(sort_state(state))
 
-    if not any_success:
+    if to_check and not any_success:
         sys.exit(1)
 
 
