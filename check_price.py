@@ -38,7 +38,6 @@ from bs4 import BeautifulSoup
 # Agregá acá cada producto que quieras vigilar.
 PRODUCT_URLS = [
     "https://tiendadelinternas.ar/productos/acebeam-pokelit-aa/",
-    "https://tiendadelinternas.ar/productos/wuben-e7/",
     "https://tiendadelinternas.ar/productos/wuben-g5/",
     "https://tiendadelinternas.ar/productos/rocktol-gen-r-lite/",
     "https://tiendadelinternas.ar/productos/acebeam-uc3a/"
@@ -50,7 +49,7 @@ PRODUCT_URLS = [
 # vez). El valor es el precio que pagaste, o None para usar el último
 # precio registrado. Para volver a seguirlo, devolvé el link a PRODUCT_URLS.
 COMPRADOS = {
-    # "https://tiendadelinternas.ar/productos/wuben-e7/": 69000,
+    "https://tiendadelinternas.ar/productos/wuben-e7/": 65000,
 }
 
 PRICE_META_PROPERTY = "tiendanube:price"
