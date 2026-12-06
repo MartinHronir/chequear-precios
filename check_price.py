@@ -5,6 +5,9 @@ y avisa por ntfy.io si alguno bajó respecto del último precio registrado.
 Los productos que pasás a COMPRADOS dejan de chequearse y quedan marcados
 en el JSON con "purchased" (fecha y precio pagado).
 
+Guarda en "image" la URL de la primera foto del producto, para que el
+dashboard la muestre.
+
 También guarda en "compare_at_price" el precio tachado de la tienda
 cuando el producto está en promoción (null si no lo está).
 
@@ -22,6 +25,7 @@ comportarse como un chequeo esporádico y no como una ráfaga de tráfico.
 import json
 import os
 import random
+import re
 import sys
 import time
 from datetime import date, datetime, timedelta, timezone
@@ -99,6 +103,26 @@ def get_price_and_name(html: str, url: str):
     name = name_tag["content"] if name_tag and name_tag.get("content") else url
 
     return price, name
+
+
+def get_image_url(html: str):
+    """
+    Devuelve la URL de la primera imagen del producto (la que la tienda
+    declara como og:image), o None si no hay o tiene un formato raro.
+    Siempre en https, porque el dashboard se sirve por https.
+    """
+    soup = BeautifulSoup(html, "html.parser")
+    for prop in ("og:image:secure_url", "og:image"):
+        tag = soup.find("meta", attrs={"property": prop})
+        url = tag["content"].strip() if tag and tag.get("content") else ""
+        if url.startswith("//"):
+            url = "https:" + url
+        elif url.startswith("http://"):
+            url = "https://" + url[len("http://"):]
+        # Va a terminar dentro de un atributo HTML: se descarta lo sospechoso.
+        if url.startswith("https://") and not re.search(r"[\s\"'<>]", url):
+            return url
+    return None
 
 
 def get_compare_at_price(html: str, price: float):
@@ -295,6 +319,7 @@ def main() -> None:
             html = fetch_page(session, url)
             current_price, name = get_price_and_name(html, url)
             compare_at_price = get_compare_at_price(html, current_price)
+            image_url = get_image_url(html)
         except (requests.RequestException, ValueError) as exc:
             print(f"Error al chequear {url}: {exc}", file=sys.stderr)
             continue
@@ -303,6 +328,9 @@ def main() -> None:
         previous_price = record_price(state, url, name, current_price)
         # Se pisa en cada corrida: si la tienda quita la promo, queda en null.
         state[url]["compare_at_price"] = compare_at_price
+        # Si esta vez no se encontró la foto, se conserva la anterior.
+        if image_url:
+            state[url]["image"] = image_url
         # Si estaba marcado como comprado y se lo devolvió a PRODUCT_URLS,
         # vuelve a ser un seguimiento normal.
         state[url].pop("purchased", None)
