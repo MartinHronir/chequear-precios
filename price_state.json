@@ -307,9 +307,10 @@
         "price": 69000.0
       }
     ],
-    "last_checked": "2026-12-06T14:56:27+00:00",
+    "last_checked": "2026-12-06T15:26:34+00:00",
     "added": "2026-09-21",
-    "compare_at_price": 89000.0
+    "compare_at_price": 89000.0,
+    "image": "https://acdn-us.mitiendanube.com/stores/006/636/430/products/e7-1-78b3b644bb24dc129417562357569159-640-0.webp"
   },
   "https://tiendadelinternas.ar/productos/acebeam-uc3a/": {
     "name": "Acebeam UC3A",
@@ -327,9 +328,10 @@
         "price": 89000.0
       }
     ],
-    "last_checked": "2026-12-06T14:56:38+00:00",
+    "last_checked": "2026-12-06T15:26:43+00:00",
     "added": "2026-12-04",
-    "compare_at_price": null
+    "compare_at_price": null,
+    "image": "https://acdn-us.mitiendanube.com/stores/006/636/430/products/0094119_uc3a-compact-multi-color-edc-light-4e16718d0a3ea8b6be17806253802977-640-0.webp"
   },
   "https://tiendadelinternas.ar/productos/rocktol-gen-r-lite/": {
     "name": "Rocktol GEN R Lite",
@@ -411,9 +413,10 @@
         "price": 88000.0
       }
     ],
-    "last_checked": "2026-12-06T14:56:34+00:00",
+    "last_checked": "2026-12-06T15:26:40+00:00",
     "added": "2026-11-17",
-    "compare_at_price": null
+    "compare_at_price": null,
+    "image": "https://acdn-us.mitiendanube.com/stores/006/636/430/products/0v3a2837-fda1789d29497e1da217847679671851-640-0.webp"
   },
   "https://tiendadelinternas.ar/productos/acebeam-pokelit-aa/": {
     "name": "Acebeam Pokelit AA",
@@ -723,9 +726,10 @@
         "price": 84000.0
       }
     ],
-    "last_checked": "2026-12-06T14:56:24+00:00",
+    "last_checked": "2026-12-06T15:26:30+00:00",
     "added": "2026-09-21",
-    "compare_at_price": null
+    "compare_at_price": null,
+    "image": "https://acdn-us.mitiendanube.com/stores/006/636/430/products/acebeam-pokelit-aa-verde-f2d5c9223a24ed366917958970308834-640-0.webp"
   },
   "https://tiendadelinternas.ar/productos/wuben-g5/": {
     "name": "Wuben G5",
@@ -1035,8 +1039,9 @@
         "price": 69000.0
       }
     ],
-    "last_checked": "2026-12-06T14:56:29+00:00",
+    "last_checked": "2026-12-06T15:26:36+00:00",
     "added": "2026-09-21",
-    "compare_at_price": null
+    "compare_at_price": null,
+    "image": "https://acdn-us.mitiendanube.com/stores/006/636/430/products/1000538277-6bab9581343802512717806763773200-640-0.webp"
   }
 }
