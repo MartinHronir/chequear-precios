@@ -61,9 +61,13 @@
       {
         "date": "2026-12-20",
         "price": 89000.0
+      },
+      {
+        "date": "2026-12-21",
+        "price": 89000.0
       }
     ],
-    "last_checked": "2026-12-20T17:13:21+00:00",
+    "last_checked": "2026-12-21T21:00:30+00:00",
     "added": "2026-12-04",
     "compare_at_price": null,
     "image": "https://acdn-us.mitiendanube.com/stores/006/636/430/products/0094119_uc3a-compact-multi-color-edc-light-4e16718d0a3ea8b6be17806253802977-640-0.webp"
@@ -194,9 +198,13 @@
       {
         "date": "2026-12-20",
         "price": 92000.0
+      },
+      {
+        "date": "2026-12-21",
+        "price": 92000.0
       }
     ],
-    "last_checked": "2026-12-20T17:13:16+00:00",
+    "last_checked": "2026-12-21T21:00:26+00:00",
     "added": "2026-11-17",
     "compare_at_price": null,
     "image": "https://acdn-us.mitiendanube.com/stores/006/636/430/products/0v3a2837-fda1789d29497e1da217847679671851-640-0.webp"
@@ -205,10 +213,6 @@
     "name": "Acebeam Pokelit AA",
     "history": [
       {
-        "date": "2026-09-21",
-        "price": 84000.0
-      },
-      {
         "date": "2026-09-22",
         "price": 84000.0
       },
@@ -555,9 +559,13 @@
       {
         "date": "2026-12-20",
         "price": 84000.0
+      },
+      {
+        "date": "2026-12-21",
+        "price": 84000.0
       }
     ],
-    "last_checked": "2026-12-20T17:13:10+00:00",
+    "last_checked": "2026-12-21T21:00:19+00:00",
     "added": "2026-09-21",
     "compare_at_price": null,
     "image": "https://acdn-us.mitiendanube.com/stores/006/636/430/products/acebeam-pokelit-aa-verde-f2d5c9223a24ed366917958970308834-640-0.webp"
@@ -566,10 +574,6 @@
     "name": "Wuben G5",
     "history": [
       {
-        "date": "2026-09-21",
-        "price": 69000.0
-      },
-      {
         "date": "2026-09-22",
         "price": 69000.0
       },
@@ -916,9 +920,13 @@
       {
         "date": "2026-12-20",
         "price": 69000.0
+      },
+      {
+        "date": "2026-12-21",
+        "price": 69000.0
       }
     ],
-    "last_checked": "2026-12-20T17:13:13+00:00",
+    "last_checked": "2026-12-21T21:00:22+00:00",
     "added": "2026-09-21",
     "compare_at_price": null,
     "image": "https://acdn-us.mitiendanube.com/stores/006/636/430/products/wuben-g5-navidad-4-db62f63b0280a26e2717970270178054-640-0.webp"
