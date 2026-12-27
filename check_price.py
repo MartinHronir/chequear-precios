@@ -40,7 +40,9 @@ PRODUCT_URLS = [
     "https://tiendadelinternas.ar/productos/acebeam-pokelit-aa/",
     "https://tiendadelinternas.ar/productos/wuben-g5/",
     "https://tiendadelinternas.ar/productos/rocktol-gen-r-lite/",
-    "https://tiendadelinternas.ar/productos/acebeam-uc3a/"
+    "https://tiendadelinternas.ar/productos/acebeam-uc3a/",
+    "https://tiendadelinternas.ar/productos/acebeam-uc2a/",
+    "https://tiendadelinternas.ar/productos/wuben-x4/"
 ]
 
 # Productos que ya compraste. Dejan de chequearse, pero se quedan en el
