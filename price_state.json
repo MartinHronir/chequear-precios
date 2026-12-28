@@ -5,10 +5,14 @@
       {
         "date": "2026-12-27",
         "price": 119000.0
+      },
+      {
+        "date": "2026-12-28",
+        "price": 119000.0
       }
     ],
     "added": "2026-12-27",
-    "last_checked": "2026-12-27T18:00:05+00:00",
+    "last_checked": "2026-12-28T22:20:21+00:00",
     "compare_at_price": 138000.0,
     "image": "https://acdn-us.mitiendanube.com/stores/006/636/430/products/wuben-x4-navidad-8a557674c33526f7d017970246869894-640-0.webp"
   },
@@ -18,10 +22,14 @@
       {
         "date": "2026-12-27",
         "price": 142000.0
+      },
+      {
+        "date": "2026-12-28",
+        "price": 142000.0
       }
     ],
     "added": "2026-12-27",
-    "last_checked": "2026-12-27T18:00:02+00:00",
+    "last_checked": "2026-12-28T22:20:18+00:00",
     "compare_at_price": null,
     "image": "https://acdn-us.mitiendanube.com/stores/006/636/430/products/acebeam_uc2a-958a4bbc000a8ca9d617959083829239-640-0.webp"
   },
@@ -115,9 +123,13 @@
       {
         "date": "2026-12-27",
         "price": 89000.0
+      },
+      {
+        "date": "2026-12-28",
+        "price": 89000.0
       }
     ],
-    "last_checked": "2026-12-27T17:59:58+00:00",
+    "last_checked": "2026-12-28T22:20:13+00:00",
     "added": "2026-12-04",
     "compare_at_price": null,
     "image": "https://acdn-us.mitiendanube.com/stores/006/636/430/products/0094119_uc3a-compact-multi-color-edc-light-4e16718d0a3ea8b6be17806253802977-640-0.webp"
@@ -276,9 +288,13 @@
       {
         "date": "2026-12-27",
         "price": 92000.0
+      },
+      {
+        "date": "2026-12-28",
+        "price": 92000.0
       }
     ],
-    "last_checked": "2026-12-27T17:59:55+00:00",
+    "last_checked": "2026-12-28T22:20:09+00:00",
     "added": "2026-11-17",
     "compare_at_price": null,
     "image": "https://acdn-us.mitiendanube.com/stores/006/636/430/products/0v3a2837-fda1789d29497e1da217847679671851-640-0.webp"
@@ -287,10 +303,6 @@
     "name": "Acebeam Pokelit AA",
     "history": [
       {
-        "date": "2026-09-28",
-        "price": 84000.0
-      },
-      {
         "date": "2026-09-29",
         "price": 84000.0
       },
@@ -637,9 +649,13 @@
       {
         "date": "2026-12-27",
         "price": 84000.0
+      },
+      {
+        "date": "2026-12-28",
+        "price": 84000.0
       }
     ],
-    "last_checked": "2026-12-27T17:59:48+00:00",
+    "last_checked": "2026-12-28T22:19:59+00:00",
     "added": "2026-09-21",
     "compare_at_price": null,
     "image": "https://acdn-us.mitiendanube.com/stores/006/636/430/products/acebeam-pokelit-aa-verde-f2d5c9223a24ed366917958970308834-640-0.webp"
@@ -648,10 +664,6 @@
     "name": "Wuben G5",
     "history": [
       {
-        "date": "2026-09-28",
-        "price": 69000.0
-      },
-      {
         "date": "2026-09-29",
         "price": 69000.0
       },
@@ -998,9 +1010,13 @@
       {
         "date": "2026-12-27",
         "price": 69000.0
+      },
+      {
+        "date": "2026-12-28",
+        "price": 69000.0
       }
     ],
-    "last_checked": "2026-12-27T17:59:53+00:00",
+    "last_checked": "2026-12-28T22:20:04+00:00",
     "added": "2026-09-21",
     "compare_at_price": null,
     "image": "https://acdn-us.mitiendanube.com/stores/006/636/430/products/wuben-g5-navidad-4-db62f63b0280a26e2717970270178054-640-0.webp"
